@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Élite Café | Элитный кофе</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: #3E2723;
+      color: #FFFFFF;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Навигация */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(62, 39, 35, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #5D4037;
+    }
+
+    .logo-nav {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #D7CCC8;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: #D7CCC8;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: #A1887F;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #8D6E63;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Главный экран */
+    header {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      color: white;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    header > * {
+      position: relative;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    header > *:nth-child(1) { animation-delay: 0.3s; }
+    header > *:nth-child(2) { animation-delay: 0.8s; }
+    header > *:nth-child(3) { animation-delay: 1.3s; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+      color: #D7CCC8;
+    }
+
+    .tagline {
+      font-size: 1.6rem;
+      margin-bottom: 2rem;
+      color: #A1887F;
+      font-weight: 300;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      background-color: #8D6E63;
+      color: white;
+      border: none;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background-color: #6D4C41;
+      transform: scale(1.05);
+    }
+
+    /* Основной контент */
+    main {
+      padding: 6rem 10%;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      color: #D7CCC8;
+      text-align: center;
+    }
+
+    /* Меню */
+    .menu {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+
+    .menu-item {
+      background: rgba(141, 110, 99, 0.2);
+      padding: 2rem;
+      border-radius: 12px;
+      width: 280px;
+      transition: 0.4s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .menu-item:hover {
+      background: rgba(141, 110, 99, 0.4);
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .menu-item h3 {
+      color: #D7CCC8;
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Галерея */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: 0.4s;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Контакты */
+    .contact-info {
+      margin-top: 3rem;
+      font-size: 1.2rem;
+      color: #D7CCC8;
+    }
+
+    .contact-info i {
+      margin-right: 0.8rem;
+      color: #8D6E63;
+    }
+
+    /* Подвал */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #261614;
+      color: #A1887F;
+    }
+
+    .social-links {
+      margin: 1.5rem 0;
+      font-size: 1.5rem;
+    }
+
+    .social-links a {
+      color: #D7CCC8;
+      margin: 0 1rem;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #8D6E63;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Навигация -->
+  <nav>
+    <a href="#" class="logo-nav">Élite Café</a>
+    <ul class="nav-links">
+      <li><a href="#"><i class="fas fa-home"></i> Главная</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#menu">Меню</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </nav>
+
+  <!-- Главная секция -->
+  <header>
+    <div class="logo">Élite Café</div>
+    <p class="tagline">Роскошь в каждой чашке</p>
+    <button class="btn">Забронировать столик</button>
+  </header>
+
+  <!-- Основной контент -->
+  <main>
+    <!-- О нас -->
+    <section id="about">
+      <h2 class="section-title">О нас</h2>
+      <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem; color: #D7CCC8;">
+        Élite Café — это не просто кофейня. Это пространство для ценителей настоящего кофе, 
+        созданное с любовью к деталям. Мы отбираем зёрна вручную, обжариваем по авторским рецептам 
+        и подаём каждый напиток как произведение искусства.
+      </p>
+    </section>
+
+    <!-- Меню -->
+    <section id="menu">
+      <h2 class="section-title">Наша коллекция</h2>
+      <div class="menu">
+        <div class="menu-item">
+          <h3>Эспрессо Арабика</h3>
+          <p>Отборные зёрна с высоких склонов Эфиопии. Насыщенный вкус с нотками ягод и цветочным ароматом.</p>
+        </div>
+        <div class="menu-item">
+          <h3>Латте Мрамор</h3>
+          <p>Шёлковистый латте с мраморным рисунком из тёмного шоколада и ванильного сиропа.</p>
+        </div>
+        <div class="menu-item">
+          <h3>Фильтр "Император"</h3>
+          <p>Ручная заварка за 4 минуты. Только для истинных гурманов. Подача с термопотом.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery">
+      <h2 class="section-title">Галерея</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Интерьер">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Бариста">
+        <img src="https://images.unsplash.com/photo-1461023058947-b7tm2RmF8a0e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Кофе">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Столик">
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+      <h2 class="section-title">Контакты</h2>
+      <div class="contact-info">
+        <p><i class="fas fa-map-marker-alt"></i> Невский проспект, 101, Санкт-Петербург</p>
+        <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+        <p><i class="fas fa-clock"></i> Ежедневно с 8:00 до 22:00</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <p><i class="fas fa-mug-hot"></i> Élite Café — где каждый глоток — искусство</p>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-vk"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p>&copy; 2025 Élite Café. Все права защищены.</p>
+  </footer>
+</body>
+</html>
